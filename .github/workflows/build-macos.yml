@@ -47,3 +47,13 @@ jobs:
         with:
           name: Don-Key-Auto-Limit-macOS-Universal
           path: dist/Don-Key-Auto-Limit-macOS-Universal.zip
+
+      - name: Build macOS .pkg Installer
+        run: bash installer/mac/make-mac-pkg.sh build
+
+      - name: Upload macOS .pkg Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Don-Key-Auto-Limit-macOS-Universal-PKG
+          path: dist/*.pkg
+          if-no-files-found: error
